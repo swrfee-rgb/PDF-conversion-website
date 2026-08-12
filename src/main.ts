@@ -50,14 +50,14 @@ app.innerHTML = `
     </section>
 
     <div class="stage">
-      <label class="drop" id="drop-zone">
+      <div class="drop" id="drop-zone" tabindex="0" role="button" aria-label="Drop a PDF here or click to choose a file">
         <input id="file-input" type="file" accept="application/pdf,.pdf" />
         <span class="drop-rule"></span>
         <span class="drop-title">Drop a PDF here</span>
         <span class="drop-hint">or click to choose a file · one document, all pages</span>
         <button type="button" class="sample" id="sample-btn">Load sample Letter page</button>
         <span class="drop-file" id="file-meta" hidden></span>
-      </label>
+      </div>
 
       <aside class="panel">
         <div class="panel-block">
@@ -92,7 +92,7 @@ app.innerHTML = `
   </div>
 `;
 
-const dropZone = document.querySelector<HTMLLabelElement>("#drop-zone")!;
+const dropZone = document.querySelector<HTMLDivElement>("#drop-zone")!;
 const fileInput = document.querySelector<HTMLInputElement>("#file-input")!;
 const fileMeta = document.querySelector<HTMLSpanElement>("#file-meta")!;
 const dpiGrid = document.querySelector<HTMLDivElement>("#dpi-grid")!;
@@ -279,6 +279,17 @@ dpiGrid.addEventListener("click", (event) => {
 fileInput.addEventListener("change", () => {
   const file = fileInput.files?.[0];
   if (file) void handleFile(file);
+});
+
+dropZone.addEventListener("click", (event) => {
+  if ((event.target as HTMLElement).closest("#sample-btn, #file-input")) return;
+  fileInput.click();
+});
+
+dropZone.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  fileInput.click();
 });
 
 sampleBtn.addEventListener("click", async (event) => {
