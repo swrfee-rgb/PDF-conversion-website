@@ -1,0 +1,374 @@
+:root {
+  --ink: #1b1712;
+  --ink-soft: #5c5348;
+  --paper: #f3ecdf;
+  --paper-2: #e7dcc8;
+  --rule: #cbbba0;
+  --accent: #9c3b16;
+  --accent-deep: #6f240c;
+  --good: #2c4a32;
+  --shadow: 0 24px 50px rgba(48, 32, 12, 0.12);
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: "Outfit", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #fff8ec 0%, transparent 55%),
+    radial-gradient(900px 420px at 110% 0%, #ead9c0 0%, transparent 50%),
+    var(--paper);
+  font-family: var(--sans);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 36px 0 72px;
+}
+
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+}
+
+.mark,
+.kicker {
+  margin: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.hero {
+  padding: 42px 0 28px;
+  max-width: 38rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 340px;
+  padding: 36px;
+  background: #fbf6ec;
+  border: 1px solid var(--ink);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.drop-rule {
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 18px;
+}
+
+.drop-title {
+  font-family: var(--serif);
+  font-size: 2rem;
+}
+
+.drop-hint,
+.drop-file {
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.drop-file {
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  color: var(--good);
+}
+
+.sample {
+  margin-top: 18px;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-deep);
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.drop.is-over,
+.drop.has-file {
+  background: #fffaf1;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 250, 241, 0.55);
+}
+
+.panel-block h2,
+.results-head h2 {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panel-note,
+.empty-line,
+.sheet-name,
+.sheet-pixels,
+.sheet-count {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.sheet-name {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+
+.sheet-pixels {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+}
+
+.sheet-count {
+  margin-top: 8px;
+  font-size: 0.92rem;
+}
+
+.dpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dpi-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dpi-chip.is-selected {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dpi-value {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+}
+
+.dpi-unit {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.actions {
+  margin-top: auto;
+}
+
+.primary,
+.ghost,
+.download {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: var(--accent);
+  color: #fff7ef;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.error {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  color: var(--accent-deep);
+  background: #f7e4d8;
+}
+
+.results {
+  margin-top: 42px;
+}
+
+.results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+}
+
+.ghost {
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 12px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  padding: 22px 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+.page-card {
+  border: 1px solid var(--rule);
+  background: #fffaf1;
+  overflow: hidden;
+}
+
+.page-card figure {
+  margin: 0;
+  background:
+    linear-gradient(45deg, #ddd 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(-45deg, #ddd 25%, transparent 25%) 0 8px / 16px 16px,
+    #eee;
+}
+
+.page-card img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background: white;
+}
+
+.page-meta {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.page-index {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.page-meta p {
+  margin: 0;
+}
+
+.download {
+  margin-top: 8px;
+  color: var(--accent-deep);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.colophon {
+  margin-top: 48px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 840px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .drop {
+    min-height: 240px;
+  }
+}
